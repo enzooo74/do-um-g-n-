@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>🎁</title>
+
+<style>
+body {
+    margin:0;
+    background:pink;
+    text-align:center;
+    font-family: Arial;
+    overflow:hidden;
+}
+
+/* 🎁 */
+#hediye {
+    font-size:100px;
+    margin-top:200px;
+    cursor:pointer;
+}
+
+/* Şifre */
+#sifreEkran {
+    display:none;
+    margin-top:50px;
+}
+
+/* Bölümler */
+#video1, #soru, #video2 {
+    display:none;
+}
+
+/* Tuşlar */
+.tuslar {
+    display:grid;
+    grid-template-columns: repeat(3, 80px);
+    justify-content:center;
+    gap:10px;
+}
+
+.tus {
+    font-size:22px;
+    padding:15px;
+}
+
+/* Sayaç */
+#sayac {
+    font-size:40px;
+    margin-top:20px;
+}
+
+/* 🎀 animasyon */
+.emoji {
+    position:absolute;
+    bottom:0;
+    font-size:25px;
+    animation:yukari 5s linear infinite;
+}
+
+@keyframes yukari {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-110vh);}
+}
+</style>
+
+</head>
+<body>
+
+<!-- 🎁 -->
+<div id="hediye" onclick="ac()">🎁</div>
+
+<!-- 🔐 Şifre -->
+<div id="sifreEkran">
+<h2>Şifreyi Gir 💖</h2>
+<h1 id="yazi"></h1>
+
+<div class="tuslar">
+<button class="tus" onclick="ekle('1')">1</button>
+<button class="tus" onclick="ekle('2')">2</button>
+<button class="tus" onclick="ekle('3')">3</button>
+<button class="tus" onclick="ekle('4')">4</button>
+<button class="tus" onclick="ekle('5')">5</button>
+<button class="tus" onclick="ekle('6')">6</button>
+<button class="tus" onclick="ekle('7')">7</button>
+<button class="tus" onclick="ekle('8')">8</button>
+<button class="tus" onclick="ekle('9')">9</button>
+<button class="tus" onclick="temizle()">C</button>
+<button class="tus" onclick="ekle('0')">0</button>
+<button class="tus" onclick="kontrol()">OK</button>
+</div>
+</div>
+
+<!-- 🎥 1. VIDEO -->
+<div id="video1">
+<h2>Doğum Günün Kutlu Olsun Tuğba 💖</h2>
+
+<video autoplay muted loop width="300">
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<div id="sayac">5</div>
+<button id="gecBtn" onclick="gec()">Geç ⏭️</button>
+</div>
+
+<!-- 💖 SORU -->
+<div id="soru">
+<h1>Şimdi kutlama vakti 🎉<br>Hazır mısın?</h1>
+<button onclick="basla()">Evet 💖</button>
+</div>
+
+<!-- 📱 2. VIDEO -->
+<div id="video2">
+
+<div style="
+width:300px;
+height:550px;
+margin:auto;
+margin-top:40px;
+background:black;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+">
+
+<video id="vid2" autoplay loop playsinline
+style="width:100%; height:100%; object-fit:cover;">
+  <source src="video2.mp4" type="video/mp4">
+</video>
+
+</div>
+
+</div>
+
+<script>
+let sifre="";
+
+function ac(){
+document.getElementById("hediye").style.display="none";
+document.getElementById("sifreEkran").style.display="block";
+}
+
+function ekle(x){
+sifre+=x;
+document.getElementById("yazi").innerHTML=sifre;
+}
+
+function temizle(){
+sifre="";
+document.getElementById("yazi").innerHTML="";
+}
+
+function kontrol(){
+if(sifre=="77"){
+document.getElementById("sifreEkran").style.display="none";
+document.getElementById("video1").style.display="block";
+sayacBaslat();
+emojiBaslat();
+}else{
+alert("Yanlış 😢");
+temizle();
+}
+}
+
+/* 🎀 */
+function emojiBaslat(){
+setInterval(()=>{
+let e=document.createElement("div");
+e.className="emoji";
+e.innerHTML="🎀";
+e.style.left=Math.random()*100+"vw";
+document.body.appendChild(e);
+
+setTimeout(()=>{e.remove();},5000);
+},200);
+}
+
+/* ⏳ */
+let s=5;
+function sayacBaslat(){
+let interval=setInterval(()=>{
+s--;
+document.getElementById("sayac").innerHTML=s;
+
+if(s==0){
+clearInterval(interval);
+document.getElementById("gecBtn").click();
+}
+},1000);
+}
+
+function gec(){
+document.getElementById("video1").style.display="none";
+document.getElementById("soru").style.display="block";
+}
+
+function basla(){
+document.getElementById("soru").style.display="none";
+document.getElementById("video2").style.display="block";
+
+let v=document.getElementById("vid2");
+v.muted=false;
+v.play();
+}
+</script>
+
+</body>
+</html>
